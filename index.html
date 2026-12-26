@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
   <!-- Social sharing preview. If you publish under another repository name, update the full URLs below. -->
-  <link rel="canonical" href="https://Katb Ketabinvitation512.github.io/Amn-Nayera-Katb-Ketab/" />
+  <link rel="canonical" href="https://weddinginvitation512.github.io/Amn-Nayera/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amn &amp; Nayera Katb Ketab Ceremony" />
   <meta property="og:title" content="Amn &amp; Nayera | 5 January 2027" />
   <meta property="og:description" content="You are warmly invited to celebrate with us · Tuesday, 5 January 2027 · 6:00 PM – 9:00 PM" />
-  <meta property="og:url" content="https://Katb Ketabinvitation512.github.io/Amn-Nayera-Katb-Ketab/" />
-  <meta property="og:image" content="https://Katb Ketabinvitation512.github.io/Amn-Nayera-Katb-Ketab/assets/heart.png" />
-  <meta property="og:image:secure_url" content="https://Katb Ketabinvitation512.github.io/Amn-Nayera-Katb-Ketab/assets/heart.png" />
+  <meta property="og:url" content="https://weddinginvitation512.github.io/Amn-Nayera/" />
+  <meta property="og:image" content="https://weddinginvitation512.github.io/Amn-Nayera/assets/heart.png" />
+  <meta property="og:image:secure_url" content="https://weddinginvitation512.github.io/Amn-Nayera/assets/heart.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
@@ -25,8 +25,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Amn &amp; Nayera | 5 January 2027" />
   <meta name="twitter:description" content="Katb Ketab invitation · Tuesday, 5 January 2027 · 6:00 PM – 9:00 PM" />
-  <meta name="twitter:image" content="https://Katb Ketabinvitation512.github.io/Amn-Nayera-Katb-Ketab/assets/heart.png" />
-  <link rel="stylesheet" href="style.css?v=mm-envelope-2" />
+  <meta name="twitter:image" content="https://weddinginvitation512.github.io/Amn-Nayera/assets/heart.png" />
+  <link rel="stylesheet" href="style.css?v=citadel-original-approved-1" />
 </head>
 <body class="is-locked">
   <div class="intro" id="intro" aria-label="Open Katb Ketab invitation">
@@ -92,6 +92,10 @@
       <div class="gold-divider" aria-hidden="true"></div>
       <h3>Muhammad Ali Mosque</h3>
       <p class="hall-name">Historic Cairo, Egypt</p>
+      <figure class="citadel-preview-art" aria-label="Illustration of Muhammad Ali Mosque and Salah El-Din Citadel">
+        <img src="assets/citadel-art.webp?v=1" alt="Golden watercolor illustration of Muhammad Ali Mosque and Salah El-Din Citadel" loading="lazy" />
+        <figcaption>Salah El-Din Citadel · Cairo</figcaption>
+      </figure>
       <div class="map-frame">
         <iframe title="Map of Muhammad Ali Mosque, Cairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mosque%20of%20Muhammad%20Ali%2C%20Saladin%20Citadel%2C%20Cairo%2C%20Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
@@ -109,6 +113,50 @@
   <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause music" aria-pressed="true" title="Pause music" hidden>
     <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Pause music</span>
   </button>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=amn-open-repair-20261226" defer></script>
+
+  <!-- Emergency opening fallback: does nothing when script.js is working. -->
+  <script>
+    (function () {
+      function setupFallback() {
+        const button = document.getElementById('envelopeButton');
+        const intro = document.getElementById('intro');
+        const heart = document.getElementById('heartReveal');
+        const main = document.getElementById('invitation');
+        const caption = document.getElementById('introCaption');
+        const skip = document.getElementById('skipButton');
+        const audio = document.getElementById('weddingMusic');
+        if (!button || !intro || !heart || !main) return;
+        let backupStarted = false;
+        function finish() {
+          if (main.classList.contains('active')) return;
+          main.classList.add('active');
+          document.body.classList.remove('is-locked');
+          intro.classList.add('finished');
+          const hero = document.querySelector('.hero');
+          if (hero) hero.classList.add('visible');
+          setTimeout(function () { intro.style.display = 'none'; }, 950);
+        }
+        button.addEventListener('click', function () {
+          setTimeout(function () {
+            if (intro.classList.contains('opening') || backupStarted) return;
+            backupStarted = true;
+            intro.classList.add('opening');
+            if (caption) caption.textContent = '';
+            if (audio) {
+              try { audio.currentTime = 0; const p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (_) {}
+            }
+            setTimeout(function () { intro.classList.add('show-heart'); }, 1150);
+            setTimeout(finish, 4900);
+          }, 100);
+        });
+        if (skip) skip.addEventListener('click', function () {
+          setTimeout(finish, 150);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupFallback);
+      else setupFallback();
+    })();
+  </script>
 </body>
 </html>

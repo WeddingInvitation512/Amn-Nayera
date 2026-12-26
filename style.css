@@ -121,3 +121,9 @@ body { font-family: 'Cormorant Garamond', Georgia, serif; }
 /* Katb Ketab title */
 .ceremony-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,3vw,33px);letter-spacing:.055em;color:#986c32;margin:12px 0 0;font-weight:600;}
 @media(max-width:680px){.ceremony-title{font-size:clamp(19px,5vw,26px);margin-top:9px;}}
+
+/* Preview concept only: illustration above existing embedded map. */
+.citadel-preview-art{margin:24px auto 25px;width:min(100%,680px);text-align:center}
+.citadel-preview-art img{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent 0%,black 7%,black 90%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 7%,black 90%,transparent 100%)}
+.citadel-preview-art figcaption{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(17px,2.7vw,24px);color:#98703e;letter-spacing:.055em;margin:0 auto}
+@media(max-width:600px){.citadel-preview-art{margin:17px -4px 23px;width:calc(100% + 8px)}}
