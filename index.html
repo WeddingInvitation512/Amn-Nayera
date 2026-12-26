@@ -39,6 +39,14 @@
       -webkit-text-fill-color: inherit;
     }
   </style>
+<style id="exact-name-art">
+/* Exact supplied custom lettering, recolored to match the existing invitation; only the couple-name display changes. */
+.couple-name-reference { display:block!important; width:100%!important; max-width:880px; margin-left:auto!important; margin-right:auto!important; line-height:1!important; }
+.couple-name-reference img { display:block; width:100%; height:auto; object-fit:contain; }
+.closing-names-reference { display:block!important; margin-left:auto!important; margin-right:auto!important; width:min(75%,500px); }
+.closing-names-reference img { display:block;width:100%;height:auto;object-fit:contain; }
+@media(max-width:680px){ .couple-name-reference {width:100%!important;padding-inline:0!important;} .closing-names-reference {width:85%!important;} }
+</style>
 </head>
 <body class="is-locked">
   <div class="intro" id="intro" aria-label="Open Katb Ketab invitation">
@@ -71,7 +79,7 @@
       <div class="flourish"><span></span>❧<span></span></div>
       <p class="eyebrow">With love and joy, we invite you to our</p>
       <p class="ceremony-title">Katb Ketab Ceremony</p>
-      <h1 class="couple-name"><span><span class="name-capital">A</span>mn</span><span class="ampersand">&</span><span><span class="name-capital">N</span>ayera</span></h1>
+      <h1 class="couple-name couple-name-reference"><img src="assets/amn-nayera-lettering-custom.png?v=custom-gold-1" alt="Amn &amp; Nayera" /></h1>
       <p class="small-message">Katb Ketab Ceremony — A beautiful new chapter begins</p>
       <div class="gold-divider" aria-hidden="true"></div>
       <p class="date-main">Tuesday <strong>5 January 2027</strong></p>
@@ -117,7 +125,7 @@
     <section class="section closing reveal" id="closing" aria-label="Invitation closing">
       <p class="closing-prelude">Every beautiful moment is brighter with the people we love.</p>
       <h2>Our joy is complete with your presence</h2>
-      <p class="closing-names"><span class="name-capital">A</span>mn <span>&</span> <span class="name-capital">N</span>ayera</p>
+      <p class="closing-names closing-names-reference"><img src="assets/amn-nayera-lettering-custom.png?v=custom-gold-1" alt="Amn &amp; Nayera" /></p>
       <div class="bottom-ornament" aria-hidden="true">✦ ─────── ✦</div>
     </section>
   </main>
